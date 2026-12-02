@@ -8,13 +8,13 @@ const catalog = JSON.parse(readFileSync(new URL('../web/catalog.json', import.me
 const mods = fromCatalog(catalog);
 
 test('catalog filters combine game, category and normalized search', () => {
-  assert.equal(filterMods(mods).length, 5);
+  assert.equal(filterMods(mods).length, 4);
   assert.equal(filterMods(mods, {game:'ats'}).length, 3);
   assert.deepEqual(filterMods(mods, {game:'ats', category:'clima'}), []);
   assert.equal(filterMods(mods, {query:'  BRASILEIRO  '})[0].id, 'clima-real');
   assert.equal(filterMods(mods, {query:'quilometro'})[0].id, 'tire-wear');
-  assert.deepEqual(filterMods(mods, {sort:'name'}).map(mod => mod.name), ['Brake Fade','Carreta Guerra','Clima Real','Tire Wear','Truck Dirt']);
-  assert.deepEqual(mods.map(mod => mod.id), ['truck-dirt', 'brake-fade', 'tire-wear', 'carreta-guerra', 'clima-real']);
+  assert.deepEqual(filterMods(mods, {sort:'name'}).map(mod => mod.name), ['Brake Fade','Clima Real','Tire Wear','Truck Dirt']);
+  assert.deepEqual(mods.map(mod => mod.id), ['truck-dirt', 'brake-fade', 'tire-wear', 'clima-real']);
 });
 test('public site uses local artwork and accessible status', () => {
   for (const mod of mods) assert.ok(existsSync(new URL('../web/'+mod.image, import.meta.url)));
@@ -27,16 +27,8 @@ test('public site uses local artwork and accessible status', () => {
   assert.match(html, /aria-live="polite"/);
 });
 
-test('Carreta Guerra is ETS2-only and links to its Steam Workshop item', () => {
-  const [guerra] = filterMods(mods, {category:'carretas'});
-  assert.equal(guerra.id, 'carreta-guerra');
-  assert.deepEqual(guerra.games, ['ets2']);
-  assert.equal(guerra.distribution, 'steam');
-  assert.equal(filterMods(mods, {game:'ats', category:'carretas'}).length, 0);
-  assert.equal(filterMods(mods, {query:'guerra'})[0], guerra);
-  assert.equal(guerra.workshopUrl, 'https://steamcommunity.com/sharedfiles/filedetails/?id=3841679426');
-  assert.equal(guerra.downloadUrl, undefined);
-  assert.ok(mods.filter(mod => mod !== guerra).every(mod => !mod.workshopUrl));
+test('no mod links to a Steam Workshop item yet', () => {
+  assert.ok(mods.every(mod => !mod.workshopUrl));
 });
 
 

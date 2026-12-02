@@ -204,50 +204,6 @@
       }
     },
     {
-      "id": "carreta-guerra",
-      "kind": "mod",
-      "added": "2026-11-18",
-      "name": "Carreta Guerra",
-      "category": "carretas",
-      "games": [
-        "ets2"
-      ],
-      "compatibility": {
-        "ets2": [
-          "1.62"
-        ]
-      },
-      "image": "assets/carreta-guerra.jpg",
-      "version": "0.5.0",
-      "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3841679426",
-      "text": {
-        "pt-BR": {
-          "label": "Carretas & composições",
-          "alt": "Arte ilustrativa Guerra BR com carretas graneleiras e as composições 4 eixos, Vanderléia, bitrem e rodotrem",
-          "description": "O peso e a presença das estradas brasileiras. Quatro composições Guerra: 4 eixos, Vanderléia, bitrem e rodotrem.",
-          "compatibility": "ETS2 · versão testada 1.62",
-          "requirements": [
-            "Euro Truck Simulator 2 1.62.",
-            "Não exige DLCs nem outro mod de carreta.",
-            "Sem suporte ao ATS; multiplayer não testado."
-          ],
-          "installation": "Inscreva-se no item da Steam Workshop e ative Guerra BR no Gerenciador de Mods do ETS2."
-        },
-        "en": {
-          "label": "Trailers & combinations",
-          "alt": "Illustrative Guerra BR artwork with grain trailers: 4-axle, Vanderléia, bitrem and rodotrem",
-          "description": "The weight and presence of Brazilian roads. Four Guerra combinations: 4-axle, Vanderléia, bitrem and rodotrem.",
-          "compatibility": "ETS2 · tested on 1.62",
-          "requirements": [
-            "Euro Truck Simulator 2 1.62.",
-            "No DLC or other trailer mod required.",
-            "No ATS support; multiplayer is untested."
-          ],
-          "installation": "Subscribe to the item on Steam Workshop and activate Guerra BR in the ETS2 Mod Manager."
-        }
-      }
-    },
-    {
       "id": "clima-real",
       "kind": "mod",
       "added": "2026-11-18",

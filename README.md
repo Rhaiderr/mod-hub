@@ -18,7 +18,7 @@ A página é HTML/CSS/JavaScript estático, sem build ou dependências de fronte
 python3 -m http.server 8765 --directory web
 ```
 
-Abra `http://localhost:8765`. A página lê `web/catalog.json`; `http://localhost:8765/#tire-wear` abre direto os detalhes de um mod (destino do botão do Mod Hub no jogo). As capas são ilustrativas; Carreta Guerra usa a arte Guerra BR já aprovada para Steam e os demais cards usam as capas dos repositórios públicos; o desenho do caminhão no destaque é SVG. A tipografia usa Google Fonts com fontes locais como fallback.
+Abra `http://localhost:8765`. A página lê `web/catalog.json`; `http://localhost:8765/#tire-wear` abre direto os detalhes de um mod (destino do botão do Mod Hub no jogo). As capas são ilustrativas e os cards usam as capas dos repositórios públicos; o desenho do caminhão no destaque é SVG. A tipografia usa Google Fonts com fontes locais como fallback.
 
 ```sh
 node --test tests/web.test.mjs

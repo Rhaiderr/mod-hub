@@ -25,8 +25,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(mods['brake-fade']['stable'])
         self.assertEqual(mods['brake-fade']['beta']['version'], '0.4.0-rc6')
         self.assertEqual(mods['clima-real']['kind'], 'mod')
-        self.assertEqual(mods['carreta-guerra']['version'], '0.5.0')
-        self.assertNotIn('stable', mods['carreta-guerra'])
+        self.assertNotIn('carreta-guerra', mods)
 
     def test_semver_order_and_invalid_versions(self):
         versions = ['1.0.0-alpha', '1.0.0-alpha.2', '1.0.0-alpha.10', '1.0.0-beta', '1.0.0-rc.1', '1.0.0', '1.0.10', '1.1.0']
