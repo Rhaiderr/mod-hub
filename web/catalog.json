@@ -82,6 +82,9 @@
       "compatibility": {
         "ets2": [
           "1.62.3.3"
+        ],
+        "ats": [
+          "1.62.2.2"
         ]
       },
       "image": "assets/brake-fade.jpg",
@@ -99,25 +102,25 @@
           "label": "Realismo & física",
           "alt": "Arte ilustrativa de um caminhão com fumaça nos freios em uma descida de serra",
           "description": "Freios aquecem nas descidas, perdem força e recuperam eficiência ao esfriar. Acompanhe caminhão e carretas no HUD. No jogo, o atalho padrão do menu de plugins é Shift+F12.",
-          "compatibility": "ETS2 1.62.3.3 · ATS 1.62.2.2 experimental",
+          "compatibility": "ETS2 1.62.3.3 · ATS 1.62.2.2",
           "requirements": [
             "Windows x64, DirectX 11 e modo individual.",
-            "ETS2 1.62.3.3 testado no jogo.",
-            "Perfil ATS 1.62.2.2 experimental, com validação em jogo e freio de serviço nativo pendentes."
+            "ETS2 1.62.3.3 e ATS 1.62.2.2 testados no jogo: aquecimento, resfriamento e fumaça do caminhão e da carreta.",
+            "A perda de eficiência no freio de serviço nativo está disponível no ETS2."
           ],
-          "installation": "Feche o jogo, extraia o ZIP completo e execute install.bat. Consulte o README para bibliotecas Steam personalizadas e para o perfil experimental do ATS."
+          "installation": "Feche o jogo, extraia o ZIP completo e execute install.bat. Consulte o README para bibliotecas Steam personalizadas."
         },
         "en": {
           "label": "Realism & physics",
           "alt": "Illustrative artwork of a truck with smoking brakes on a mountain descent",
           "description": "Brakes heat up on descents, lose braking power and recover as they cool. Track the truck and trailers on the HUD. In-game, the default shortcut for the plugins menu is Shift+F12.",
-          "compatibility": "ETS2 1.62.3.3 · experimental ATS 1.62.2.2",
+          "compatibility": "ETS2 1.62.3.3 · ATS 1.62.2.2",
           "requirements": [
             "Windows x64, DirectX 11 and single player.",
-            "ETS2 1.62.3.3 tested in-game.",
-            "Experimental ATS 1.62.2.2 profile. In-game validation and native service-brake fade are pending."
+            "ETS2 1.62.3.3 and ATS 1.62.2.2 tested in-game: heating, cooling and truck and trailer smoke.",
+            "Native service-brake fade is available in ETS2."
           ],
-          "installation": "Close the game, extract the entire ZIP and run install.bat. See the README for custom Steam libraries and the experimental ATS profile."
+          "installation": "Close the game, extract the entire ZIP and run install.bat. See the README for custom Steam libraries."
         }
       },
       "stable": {
