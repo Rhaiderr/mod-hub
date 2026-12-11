@@ -8,13 +8,13 @@ const catalog = JSON.parse(readFileSync(new URL('../web/catalog.json', import.me
 const mods = fromCatalog(catalog);
 
 test('catalog filters combine game, category and normalized search', () => {
-  assert.equal(filterMods(mods).length, 4);
+  assert.equal(filterMods(mods).length, 5);
   assert.equal(filterMods(mods, {game:'ats'}).length, 3);
   assert.deepEqual(filterMods(mods, {game:'ats', category:'clima'}), []);
   assert.equal(filterMods(mods, {query:'  BRASILEIRO  '})[0].id, 'clima-real');
   assert.equal(filterMods(mods, {query:'quilometro'})[0].id, 'tire-wear');
-  assert.deepEqual(filterMods(mods, {sort:'name'}).map(mod => mod.name), ['Brake Fade','Clima Real','Tire Wear','Truck Dirt']);
-  assert.deepEqual(mods.map(mod => mod.id), ['truck-dirt', 'brake-fade', 'tire-wear', 'clima-real']);
+  assert.deepEqual(filterMods(mods, {sort:'name'}).map(mod => mod.name), ['Brake Fade','Clima Real','Graneleiras BR','Tire Wear','Truck Dirt']);
+  assert.deepEqual(mods.map(mod => mod.id), ['truck-dirt', 'brake-fade', 'tire-wear', 'graneleiras-br', 'clima-real']);
 });
 test('public site uses local artwork and accessible status', () => {
   for (const mod of mods) assert.ok(existsSync(new URL('../web/'+mod.image, import.meta.url)));
@@ -27,8 +27,16 @@ test('public site uses local artwork and accessible status', () => {
   assert.match(html, /aria-live="polite"/);
 });
 
-test('no mod links to a Steam Workshop item yet', () => {
-  assert.ok(mods.every(mod => !mod.workshopUrl));
+test('Graneleiras BR is ETS2-only and links to its Steam Workshop item', () => {
+  const [graneleiras] = filterMods(mods, {category:'carretas'});
+  assert.equal(graneleiras.id, 'graneleiras-br');
+  assert.deepEqual(graneleiras.games, ['ets2']);
+  assert.equal(graneleiras.distribution, 'steam');
+  assert.equal(filterMods(mods, {game:'ats', category:'carretas'}).length, 0);
+  assert.equal(filterMods(mods, {query:'graneleiras'})[0], graneleiras);
+  assert.equal(graneleiras.workshopUrl, 'https://steamcommunity.com/sharedfiles/filedetails/?id=3854504130');
+  assert.equal(graneleiras.downloadUrl, undefined);
+  assert.ok(mods.filter(mod => mod !== graneleiras).every(mod => !mod.workshopUrl));
 });
 
 
@@ -77,7 +85,7 @@ test('English covers every mod, dynamic label and accessible attribute', () => {
   assert.deepEqual(Object.keys(ui.en), Object.keys(ui['pt-BR']));
   assert.equal(ui.en.results(1), '1 mod found.');
   assert.equal(ui.en.results(4), '4 mods found.');
-  assert.match(ui.en.steamLabel('Guerra'), /Steam Workshop/);
+  assert.match(ui.en.steamLabel('Graneleiras BR'), /Steam Workshop/);
   assert.ok(englishPage.some(([selector, label]) => selector === '.support h2' && label === 'Taking these mods on the road?'));
   assert.ok(englishAttributes.some(([selector, attribute]) => selector === '#search' && attribute === 'placeholder'));
   assert.equal(filterMods(translated, {query:'blowouts', locale:'en'})[0].id, 'tire-wear');
